@@ -17,11 +17,15 @@
     </header>
 
     <nav>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html">Work</a></li>
-            <li><a href="about.html" class="active">About</a></li>
-        </ul>
+    <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span class="hamburger-icon">☰</span>
+    </button>
+    
+    <ul id="nav-list" class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Work</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+    </ul>
     </nav>
 
     <main>
@@ -31,6 +35,13 @@
                 <p>My career goal is to build a strong foundation in information technology and pursue opportunities in computer forensics, where I can contribute to protecting data and investigating digital evidence. I am actively seeking opportunities to gain experience, expand my knowledge, and connect with professionals in the field.</p>
             </div>
         </section>
+
+        <section id="github-stats" class="github-section">
+    <h2>GitHub Activity</h2>
+    <div id="github-card" class="project-card">
+        <p>Loading live GitHub data...</p>
+    </div>
+</section>
 
 <section id="contact">
     <h2>Get in Touch</h2>
