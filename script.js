@@ -86,36 +86,3 @@ if (contactForm) {
     });
 }
 
-const fetchGitHubStats = async () => {
-    const container = document.querySelector('#github-card');
-    if (!container) return;
-
-    const username = 'sbdiva11'; // Your GitHub handle from project notes
-
-    try {
-        const response = await fetch(`https://api.github.com/users/${username}`);
-        
-        if (!response.ok) {
-            throw new Error(`GitHub API HTTP Error: status ${response.status}`);
-        }
-
-        const data = await response.json();
-
-        container.innerHTML = `
-            <h3>${data.name || username}'s GitHub Profile</h3>
-            <p>${data.bio || 'Information Technology & Computer Forensics Student'}</p>
-            <ul class="project-highlights">
-                <li><strong>Public Repositories:</strong> ${data.public_repos}</li>
-                <li><strong>Followers:</strong> ${data.followers}</li>
-                <li><a href="${data.html_url}" target="_blank" rel="noopener noreferrer">View GitHub Profile</a></li>
-            </ul>
-        `;
-    } catch (error) {
-        console.error('Fetch error:', error);
-        container.innerHTML = `
-            <p class="error-message" role="alert">
-                <span class="error-icon" aria-hidden="true">⚠️</span> Unable to load live GitHub statistics at this time.
-            </p>
-        `;
-    }
-};
