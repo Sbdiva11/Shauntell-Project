@@ -1,4 +1,3 @@
-// DOM Interaction: Mobile Nav Toggle
 const menuToggle = document.querySelector('#menu-toggle');
 const navList = document.querySelector('#nav-list');
 
@@ -10,7 +9,6 @@ if (menuToggle && navList) {
     });
 }
 
-// Form Validation for .contact-form
 const contactForm = document.querySelector('.contact-form');
 
 if (contactForm) {
@@ -18,13 +16,11 @@ if (contactForm) {
     const emailInput = document.querySelector('#user-email');
     const messageInput = document.querySelector('#user-message');
 
-    // Helper function to display accessibility-compliant errors in the DOM
     const showError = (inputElement, message) => {
         const formGroup = inputElement.closest('.form-group');
         formGroup.classList.add('is-invalid');
         inputElement.setAttribute('aria-invalid', 'true');
 
-        // Check if error message element already exists
         let errorSpan = formGroup.querySelector('.error-message');
         if (!errorSpan) {
             errorSpan = document.createElement('span');
@@ -38,7 +34,6 @@ if (contactForm) {
         inputElement.setAttribute('aria-describedby', errorSpan.id);
     };
 
-    // Helper function to clear error state when user corrects field
     const clearError = (inputElement) => {
         const formGroup = inputElement.closest('.form-group');
         formGroup.classList.remove('is-invalid');
@@ -51,18 +46,15 @@ if (contactForm) {
         inputElement.removeAttribute('aria-describedby');
     };
 
-    // Live listener to clear errors on user input
     [nameInput, emailInput, messageInput].forEach(input => {
         if (input) {
             input.addEventListener('input', () => clearError(input));
         }
     });
 
-    // Form submit listener
     contactForm.addEventListener('submit', (e) => {
         let isValid = true;
 
-        // Validate Name
         if (!nameInput.value.trim()) {
             showError(nameInput, 'Please enter your full name.');
             isValid = false;
@@ -70,7 +62,6 @@ if (contactForm) {
             clearError(nameInput);
         }
 
-        // Validate Email
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailInput.value.trim()) {
             showError(emailInput, 'Please enter your email address.');
@@ -82,7 +73,6 @@ if (contactForm) {
             clearError(emailInput);
         }
 
-        // Validate Message
         if (!messageInput.value.trim()) {
             showError(messageInput, 'Please enter your message.');
             isValid = false;
@@ -90,14 +80,12 @@ if (contactForm) {
             clearError(messageInput);
         }
 
-        // Prevent submission if invalid
         if (!isValid) {
             e.preventDefault();
         }
     });
 }
 
-// API Fetch: Public GitHub Profile Data
 const fetchGitHubStats = async () => {
     const container = document.querySelector('#github-card');
     if (!container) return;
@@ -113,7 +101,6 @@ const fetchGitHubStats = async () => {
 
         const data = await response.json();
 
-        // Render profile card in DOM
         container.innerHTML = `
             <h3>${data.name || username}'s GitHub Profile</h3>
             <p>${data.bio || 'Information Technology & Computer Forensics Student'}</p>
